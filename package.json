@@ -1,0 +1,18 @@
+{
+  "name": "ai-workspace-template",
+  "version": "0.1.1",
+  "private": true,
+  "description": "A reusable template for any project that uses AI agents as code assistants.",
+  "homepage": "https://github.com/tigersmith12/ai-workspace-template",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check:naming": "node scripts/check-naming.mjs",
+    "branch:suggest": "node scripts/check-naming.mjs --suggest",
+    "version:set": "node scripts/check-naming.mjs --set-version",
+    "version:next": "node scripts/check-naming.mjs --next-version"
+  }
+}
