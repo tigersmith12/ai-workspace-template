@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Canvas animation example</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <h1>Canvas animation</h1>
+      <p>This small demo uses one animation loop and stops it when the page is left.</p>
+      <canvas id="scene" role="img" aria-label="Decorative moving bars"></canvas>
+    </main>
+    <script type="module">
+      import { advanceParticle, startCanvasAnimation } from './animation.js';
+
+      const canvas = document.querySelector('#scene');
+      const particles = [
+        { x: 0.2, y: 0, speed: 72 },
+        { x: 0.5, y: 40, speed: 110 },
+        { x: 0.8, y: 90, speed: 88 }
+      ];
+
+      const stop = startCanvasAnimation(canvas, (context, deltaSeconds) => {
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        context.clearRect(0, 0, width, height);
+        context.fillStyle = '#2563eb';
+        for (let index = 0; index < particles.length; index += 1) {
+          particles[index] = advanceParticle(particles[index], deltaSeconds, height);
+          context.fillRect(particles[index].x * width, particles[index].y, 4, 24);
+        }
+      });
+      window.addEventListener('pagehide', stop, { once: true });
+    </script>
+  </body>
+</html>

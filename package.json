@@ -1,0 +1,19 @@
+{
+  "name": "ai-workspace-template",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "A language-flexible starter for projects using AI coding agents.",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.mjs examples/*/*.test.mjs",
+    "test:python": "python3 -m unittest discover -s . -t . -p 'test_*.py' -v",
+    "test:all": "npm test && npm run test:python",
+    "check:naming": "node scripts/check-naming.mjs",
+    "branch:suggest": "node scripts/check-naming.mjs --suggest",
+    "version:set": "node scripts/check-naming.mjs --set-version",
+    "version:next": "node scripts/check-naming.mjs --next-version"
+  }
+}
